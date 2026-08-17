@@ -1,5 +1,7 @@
 # Settings Reference
 
+English · [中文](Settings-Reference.zh)
+
 > Web 入口：**Settings → Plugins → Plugin config → 视觉路由（自动识图）**。普通用户通常只需要选择 `+ Auto Vision`；其余配置用于后端、性能、隐私和高级路由。
 
 ## Web settings
@@ -13,7 +15,10 @@ The Web profile registers a **视觉路由（自动识图）** card under **Sett
 - timeout, wrapper/chain route names, proxy and other advanced parameters;
 - every field shows an overridden badge with one-click reset plus discard/save;
 - a **Test connection** button prioritizes an enabled local backend, verifies that its configured model appears in `/v1/models`, and otherwise probes the first usable vision provider;
+- a **Check for updates** button (plus automatic non-blocking checks) can offer a verified one-click update; see [docs/update-check.md](https://github.com/ysr666/dsh-vision-router/blob/main/docs/update-check.md);
 - artifact-producing tools render dedicated call cards with result facts and open-file buttons.
+
+> The model-group mechanics behind “+ Auto Vision”, `autoWrapProviders` / `wrappedProviders` and stealth mode are explained on the [Routing](Routing) page.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ysr666/dsh-vision-router/main/assets/vision-settings.png" width="72%" alt="The vision-router card in Settings > Plugins > Plugin config." />
@@ -30,7 +35,7 @@ Everything is optional; defaults work out of the box. Edit via the Web card or a
 | `provider` / `model` | `vision-http` / `ovh/Qwen2.5-VL-72B-Instruct` | shorthand **vision backend** route (adapter-backed provider + model that genuinely accepts images) |
 | `fallbacks` | `[]` | backup image models for the shorthand vision provider |
 | `providers` | built-in free `vision-http` pair | multi-provider **vision backend** chain `{ provider, model, fallbacks[] }`, tried in order; do not put text-only models here |
-| `httpProviders` | built-in OVH entry | direct OpenAI-compatible endpoints `{ name, baseURL, model, apiKeyEnv, maxTokens }` |
+| `httpProviders` | built-in OVH entry | direct OpenAI-compatible endpoints `{ name, baseURL, model, apiKeyEnv, maxTokens }`; generic endpoints need no preset — see [HTTP provider compatibility](Vision-Providers#http-provider-compatibility) |
 | `autoWrapProviders` | `true` | discover enabled provider/models and live-sync same-name “+ Auto Vision” groups; original groups stay unchanged |
 | `wrappedProviders` | `[{ provider: 'deepseek-official', models: [] }]` | optional manual wrapper scope `{ provider, models[] }`, used after disabling auto-wrap or to restrict one provider to selected models; changes apply live, no restart |
 | `routing` | `false` | legacy whole-turn chain routing (one-shot answer). `false` = tools-first flow (recommended) |

@@ -1,5 +1,7 @@
 # Vision Providers
 
+English · [中文](Vision-Providers.zh)
+
 > Brain 是聊天推理模型；Eyes 是下面这条视觉 backend chain。一个 text-only brain 完全可以使用独立 VLM 看图。
 
 ## Free vision key channels
@@ -23,6 +25,17 @@ Any of these channels can join the vision chain as an `httpProviders` entry (key
 > [!NOTE]
 > Free-tier policies change without notice — Cerebras retired its free tier in July 2026 (now a one-time $5 credit), SambaNova's free tier is down to 20 requests/day, and Hugging Face's is $0.10/month. Third-party “`:free` relay” aggregators are deliberately not listed: they rotate quickly, lack SLAs, and some resell quota in ways that violate upstream terms.
 
+Full research with sources, per-platform configs and presets: [docs/free-models.zh-CN.md](https://github.com/ysr666/dsh-vision-router/blob/main/docs/free-models.zh-CN.md) (Chinese) and the [`presets/`](https://github.com/ysr666/dsh-vision-router/tree/main/presets) directory.
+
+## HTTP provider compatibility
+
+`httpProviders` are treated as **generic OpenAI-compatible vision endpoints first** — a provider does not need a hard-coded preset before it can work. The compatibility path has three layers:
+
+1. **Generic OpenAI-compatible request** — unknown/new models are sent normally with image content plus the user's question.
+2. **Known family/model presets** — narrowly scoped rules apply only when a documented incompatibility is known (e.g. `glm-4v-flash*` rejects output limits above 1024 tokens, so the outgoing value is capped at 1024 before the first request; a stricter user setting is preserved).
+3. **Safe error-driven recovery** — when a provider explicitly reports a parseable token ceiling, or tells the client to use `max_completion_tokens` instead of `max_tokens`, the request is corrected. At most two corrective retries are allowed, and an unchanged correction is never retried.
+
+`vision_describe` always sends the image **and** its question to direct HTTP providers (a conservative generic prompt is substituted for an empty question), so providers such as Zhipu GLM don't reject an image-only message. Full details: [docs/http-provider-compatibility.md](https://github.com/ysr666/dsh-vision-router/blob/main/docs/http-provider-compatibility.md).
 
 ## Provider fallback chain
 

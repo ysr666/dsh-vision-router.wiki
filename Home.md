@@ -1,34 +1,50 @@
 # dsh-vision-router Wiki
 
-> 给 DeepSeek Harness 文本模型补上真正可迭代的视觉能力：**DeepSeek 负责推理，视觉后端负责看图。**
+English · [中文](Home.zh)
 
-README 负责项目首页和快速介绍；Wiki 负责完整使用手册。
+> Eyes for text-only DeepSeek Harness agents — **paste an image and it just works.** DeepSeek stays the brain; a built-in keyless free vision chain and fourteen deep tools do the seeing. Free out of the box: no account, no API key, no Python, one command.
 
-## 30 秒开始
+The [README](https://github.com/ysr666/dsh-vision-router) is the project front page and quick introduction; this wiki is the complete manual.
+
+> [!NOTE]
+> 📌 **Current stable release: v1.5.2** — fixes a client-loader failure under the current DSH keyed Settings-slot contract. See the [CHANGELOG](https://github.com/ysr666/dsh-vision-router/blob/main/CHANGELOG.md) and [Releases](https://github.com/ysr666/dsh-vision-router/releases). This wiki tracks stable `main` only; experimental capability-aware / scene-routing branches are not promised here.
+
+## Start in 30 seconds
 
 ```sh
 npx @deepseek-ai/dsh plugin --profile web add dsh-vision-router
 ```
 
-安装后回到聊天页，在右下角选择带 **`+ Auto Vision`** 的模型组，然后直接粘贴或上传图片。
+Then go back to chat, pick a model group marked **`+ Auto Vision`** in the lower-right model selector, and paste or upload an image.
 
-> **记住：**聊天模型选择器选的是 brain；Settings 中的 Vision backend 选的是 eyes。两者相互独立。
+> **Remember:** the chat model selector picks the **brain** (the reasoning model); the Vision backend chain under Settings picks the **eyes**. The two are independent — a text-only DeepSeek brain still sees images through a standalone vision model.
 
-## 文档导航
+## Highlights
 
-- **[Getting Started](Getting-Started)** — 安装、升级、卸载、Oh-DSH Desktop
-- **[Settings Reference](Settings-Reference)** — 设置页与完整配置
-- **[Vision Providers](Vision-Providers)** — 免费链、用户 VLM、本地与 fallback
-- **[Troubleshooting](Troubleshooting)** — 常见安装、冲突与运行问题
-- **[Architecture](Architecture)** — tools-first、`1+x`、工具层与 brain/eyes 分离
+- **Original pixels, real answers** — the vision chain reads the image at original resolution (auto-downscaled only to protect latency/quota); your question travels with the image, so answers are about *your* question.
+- **Automatic failover with classified errors** — region blocks, ToS filtering, 402 quota, 429 rate limits, context overflow, network failures: the chain walks providers one by one and reports only after all of them failed, with actionable advice.
+- **Image memory** — vision answers are cached by attachment content hash; later text turns recall earlier images without re-spending vision calls.
+- **A verifiable pixel loop** — reference → screenshot → `vision_pixel_diff` → fix → repeat; UI restoration becomes measurable instead of eyeballed.
+- **Stable tool schema** — all fourteen deep tools are registered from session start by default, protecting long-context KV/prefix caches.
+- **Selective proxy** — only configured vision-provider hosts go through your local proxy; DeepSeek stays direct.
 
-## 当前稳定架构
+## Documentation
 
-当前 `main` 已包含 `vision_bootstrap`：先做一次 task-independent 的结构化视觉预识别，再由 agent 根据不确定性和任务自由调用一个或多个后续视觉工具。也就是 **`1+x`，不是固定 `1+1`**。
+- **[Getting Started](Getting-Started)** — install, quick start, requirements, upgrade, uninstall, Oh-DSH Desktop
+- **[Routing](Routing)** — “+ Auto Vision” model groups, manual wrapper scope, stealth mode, legacy whole-turn routing
+- **[Settings Reference](Settings-Reference)** — the Web settings card and the complete configuration reference
+- **[Vision Providers](Vision-Providers)** — free key channels, the fallback chain, HTTP-provider compatibility, local Ollama / LM Studio
+- **[Architecture](Architecture)** — `1+x` structured bootstrap, the tool set, prefix-cache rationale, the pixel loop, security notes
+- **[Troubleshooting](Troubleshooting)** — common conflicts, startup failures, the `doctor` / `repair` CLI
+- **[Community & Comparison](Community)** — how it compares, community projects, design lineage, acknowledgements
 
-实验性的 v2 capability-aware / scene routing 分支不会在稳定 Wiki 中提前承诺。
+## Community
 
 - [Repository](https://github.com/ysr666/dsh-vision-router)
-- [中文 README](https://github.com/ysr666/dsh-vision-router/blob/main/README.zh.md)
-- [Issues](https://github.com/ysr666/dsh-vision-router/issues)
-- QQ 交流群：`1105463028`
+- [README (English)](https://github.com/ysr666/dsh-vision-router/blob/main/README.md) · [README（中文）](https://github.com/ysr666/dsh-vision-router/blob/main/README.zh.md)
+- [Issues](https://github.com/ysr666/dsh-vision-router/issues) · [Releases](https://github.com/ysr666/dsh-vision-router/releases)
+- QQ community group: `1105463028`
+
+## License
+
+[MIT](https://github.com/ysr666/dsh-vision-router/blob/main/LICENSE)

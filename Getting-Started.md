@@ -1,5 +1,7 @@
 # Getting Started
 
+English · [中文](Getting-Started.zh)
+
 ## Quick start
 
 ### 1. Install the plugin
@@ -55,6 +57,14 @@ The built-in anonymous OVH vision fallback is already configured, so normal imag
   <img src="https://raw.githubusercontent.com/ysr666/dsh-vision-router/main/assets/dsh-conversation-image-qa-result.png" width="49%" alt="The agent's structured answer describing the image content." />
 </p>
 
+## Requirements
+
+- DeepSeek Harness Web profile. Normal installs can use `npx @deepseek-ai/dsh ...`; source checkouts use `pnpm dsh ...`. A bare `dsh ...` command only works when the CLI is already on your shell `PATH`.
+- Node ≥ 22 (host side).
+- No API key for the default free chain; a credential reference (`apiKeyEnv`) only for paid `httpProviders`.
+- Chrome / Chromium / Edge is needed only for `vision_html_screenshot`; every other tool works without a browser.
+- Desktop capture is opt-in. Windows and macOS use OS-provided capture facilities; Linux needs ImageMagick `import` or `scrot` and a capturable desktop session (Wayland support depends on the environment).
+- Tesseract is optional: `vision_ocr` falls back to the vision model when the local engine is absent.
 
 ## Install and lifecycle
 
@@ -119,7 +129,7 @@ npx @deepseek-ai/dsh plugin --profile web add dsh-vision-router@<version>
 pnpm dsh plugin --profile web add dsh-vision-router@<version>
 ```
 
-Settings live in the profile's settings provider and survive upgrades. The settings card's one-click update installs the registry-confirmed version explicitly and verifies the installed manifest afterwards — it never reports success on a package-manager exit code alone.
+Settings live in the profile's settings provider and survive upgrades. The settings card's one-click update installs the registry-confirmed version explicitly and verifies the installed manifest afterwards — it never reports success on a package-manager exit code alone. The updater runs only when the hosting DSH CLI can be traced to a real `@deepseek-ai/dsh` package; the full safety model is in [docs/update-check.md](https://github.com/ysr666/dsh-vision-router/blob/main/docs/update-check.md).
 
 > **A fresh release does not take effect (`downloaded 0` / `added 0`):** pnpm v11 holds versions younger than 24h back; install the target version explicitly as above (pnpm auto-exempts it), or `npx dsh-vision-router repair` fixes the stale version-pinned profile exemption so updates take effect immediately.
 
@@ -164,4 +174,8 @@ pnpm dsh plugin --profile web remove dsh-vision-router
 ```
 
 This removes the dependency and the bundle layer. If you disabled the stock DeepSeek row manually, re-enable it in your profile patch.
+
+### Recovery: doctor / repair
+
+If startup fails on a malformed profile manifest, or an update silently does nothing, the standalone `doctor` / `repair` CLI can diagnose and repair without DSH booting first. See [Troubleshooting → Doctor / repair CLI](Troubleshooting#doctor--repair-cli).
 
