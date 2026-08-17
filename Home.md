@@ -7,7 +7,7 @@ English · [中文](Home.zh)
 The [README](https://github.com/ysr666/dsh-vision-router) is the project front page and quick introduction; this wiki is the complete manual.
 
 > [!NOTE]
-> 📌 **Current stable release: v1.5.2** — fixes a client-loader failure under the current DSH keyed Settings-slot contract. See the [CHANGELOG](https://github.com/ysr666/dsh-vision-router/blob/main/CHANGELOG.md) and [Releases](https://github.com/ysr666/dsh-vision-router/releases). This wiki tracks stable `main` only; experimental capability-aware / scene-routing branches are not promised here.
+> 📌 **Current stable release: v1.5.3** — fixes the rc.6 update-check routes (#160), guards repetition-loop vision output, rewords misleading copy, and logs every backend vision call. See the [CHANGELOG](https://github.com/ysr666/dsh-vision-router/blob/main/CHANGELOG.md) and [Releases](https://github.com/ysr666/dsh-vision-router/releases). This wiki tracks stable `main` only; experimental capability-aware / scene-routing branches are not promised here.
 
 ## Start in 30 seconds
 

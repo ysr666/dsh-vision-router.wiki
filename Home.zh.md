@@ -7,7 +7,7 @@
 [README](https://github.com/ysr666/dsh-vision-router) 负责项目首页和快速介绍；Wiki 负责完整使用手册。
 
 > [!NOTE]
-> 📌 **当前稳定版本：v1.5.2** —— 修复当前 DSH keyed Settings slot 契约下的客户端插件加载失败问题。详见 [CHANGELOG](https://github.com/ysr666/dsh-vision-router/blob/main/CHANGELOG.md) 与 [Releases](https://github.com/ysr666/dsh-vision-router/releases)。本 Wiki 只跟进稳定 `main`；实验性的 v2 capability-aware / scene routing 分支不会在稳定 Wiki 中提前承诺。
+> 📌 **当前稳定版本：v1.5.3** —— 修复 rc.6 更新检查路由（#160）、守卫视觉循环输出、改写易误导文案，并逐后端记录视觉调用日志。详见 [CHANGELOG](https://github.com/ysr666/dsh-vision-router/blob/main/CHANGELOG.md) 与 [Releases](https://github.com/ysr666/dsh-vision-router/releases)。本 Wiki 只跟进稳定 `main`；实验性的 v2 capability-aware / scene routing 分支不会在稳定 Wiki 中提前承诺。
 
 ## 30 秒开始
 
