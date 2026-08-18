@@ -7,7 +7,7 @@
 [README](https://github.com/ysr666/dsh-vision-router) 负责项目首页和快速介绍；Wiki 负责完整使用手册。
 
 > [!NOTE]
-> 📌 **当前稳定版本：v1.6.0** —— 视觉后端显式授权（仅在 DSH 里配置过的付费视觉模型不再可被调用、「DeepSeek + 自动识图」身份钉死官方 DeepSeek）、一键更新改为从运行中插件真实路径反查所属 profile（不确定即拒绝）、macOS/全页截图修复、rc.7 模型目录恢复、安装诊断修正、设置引导性能、Android/Termux 附件兼容，并消除每次安装的 pnpm peer 告警。详见 [CHANGELOG](https://github.com/ysr666/dsh-vision-router/blob/main/CHANGELOG.md) 与 [Releases](https://github.com/ysr666/dsh-vision-router/releases)。本 Wiki 只跟进稳定 `main`；实验性的 v2 capability-aware / scene routing 分支不会在稳定 Wiki 中提前承诺。
+> 📌 **当前稳定版本：v1.6.1** —— 结构化预识别后的深挖引导（混合图分路识别、看图深度档位、可自定义识图引导）、恢复超长截图附件准入放宽（rc6/rc7 均有效），并包含 v1.6.0 的视觉后端显式授权与安全一键更新模型。详见 [CHANGELOG](https://github.com/ysr666/dsh-vision-router/blob/main/CHANGELOG.md) 与 [Releases](https://github.com/ysr666/dsh-vision-router/releases)。本 Wiki 只跟进稳定 `main`；实验性的 v2 capability-aware / scene routing 分支不会在稳定 Wiki 中提前承诺。
 
 ## 30 秒开始
 
