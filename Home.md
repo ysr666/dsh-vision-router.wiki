@@ -7,7 +7,7 @@ English · [中文](Home.zh)
 The [README](https://github.com/ysr666/dsh-vision-router) is the project front page and quick introduction; this wiki is the complete manual.
 
 > [!NOTE]
-> 📌 **Current stable release: v1.5.3** — fixes the rc.6 update-check routes (#160), guards repetition-loop vision output, rewords misleading copy, and logs every backend vision call. See the [CHANGELOG](https://github.com/ysr666/dsh-vision-router/blob/main/CHANGELOG.md) and [Releases](https://github.com/ysr666/dsh-vision-router/releases). This wiki tracks stable `main` only; experimental capability-aware / scene-routing branches are not promised here.
+> 📌 **Current stable release: v1.6.0** — explicit vision-backend authorization (paid visual models merely configured in DSH are no longer callable; the DeepSeek + 自动识图 identity is pinned to official DeepSeek), a fail-closed one-click updater that infers the owning profile, macOS/full-page screenshot fixes, rc.7 Models-directory recovery, corrected install diagnostics, guide-scroll performance, Android/Termux attachment compatibility, and no more install-time pnpm peer warning. See the [CHANGELOG](https://github.com/ysr666/dsh-vision-router/blob/main/CHANGELOG.md) and [Releases](https://github.com/ysr666/dsh-vision-router/releases). This wiki tracks stable `main` only; experimental capability-aware / scene-routing branches are not promised here.
 
 ## Start in 30 seconds
 
